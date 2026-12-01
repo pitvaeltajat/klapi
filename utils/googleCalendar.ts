@@ -7,7 +7,7 @@ import { getGoogleAccessToken, requireEnv } from '@/utils/googleAuth';
  * The service account impersonates `GOOGLE_WORKSPACE_SUBJECT` (admin@, who
  * owns the calendar), so the calendar scope has to be authorised for the SA's
  * client id in the Admin console alongside the directory ones — the same
- * delegation the nightly directory sync already needs. Setup is in `README.md`
+ * delegation the nightly directory sync already needs. Setup is in `docs/OPERATIONS.md`
  * (§ Loans on the shared calendar).
  *
  * Everything above this file lives in `utils/loanCalendar`, which decides

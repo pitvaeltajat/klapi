@@ -239,7 +239,7 @@ cron sweeps — import and call them directly.
 ## Google Workspace user sync
 
 The troop roster lives in Google Workspace and Klapi follows it — see
-README § _Google Workspace user sync_ for the setup and the env vars.
+docs/OPERATIONS.md § _Google Workspace user sync_ for the setup and the env vars.
 
 |                                                                        | Where                                                  |
 | ---------------------------------------------------------------------- | ------------------------------------------------------ |
@@ -271,7 +271,7 @@ soft-deletes a user must set it.
 
 One **guestless** event per loan on one shared Google Calendar — nobody is
 invited, so it only ever lives on the shared calendar the troop subscribes to;
-README § _Loans on the shared calendar_ has the setup. Unset `GOOGLE_CALENDAR_ID`
+docs/OPERATIONS.md § _Loans on the shared calendar_ has the setup. Unset `GOOGLE_CALENDAR_ID`
 and the whole thing is a no-op, which is what local dev and the tests run with.
 
 |                                                                                            | Where                                            |

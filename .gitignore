@@ -16,7 +16,7 @@ tsconfig.tsbuildinfo
 .swc/
 
 # misc
-# Intermediate ERD from prisma-erd-generator; `pnpm erd` splices it into README.md.
+# Intermediate ERD from prisma-erd-generator; `pnpm erd` splices it into docs/DATABASE.md.
 .erd.md
 .DS_Store
 *.pem

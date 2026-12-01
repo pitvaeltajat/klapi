@@ -8,7 +8,7 @@ import { getGoogleAccessToken, requireEnv } from '@/utils/googleAuth';
  * with the "read users" admin privilege), which is the only Google auth flow
  * that works unattended — see `utils/googleAuth`.
  *
- * Setup lives in `README.md` (§ Google Workspace user sync) — the SA needs
+ * Setup lives in `docs/OPERATIONS.md` (§ Google Workspace user sync) — the SA needs
  * exactly these two scopes authorised in Admin console → Security → API
  * controls → Domain-wide delegation, and nothing else. (The loan calendar in
  * `utils/googleCalendar` deliberately stays out of that grant: it is shared
