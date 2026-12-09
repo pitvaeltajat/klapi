@@ -30,6 +30,10 @@ interface ItemWithRelations extends Item {
 // The DB collation can't be relied on for this, so order client-side instead.
 const fiCollator = new Intl.Collator('fi');
 
+// Cards rendered per step of the infinite scroll. Each card is an image plus
+// availability, which is what makes painting the whole kalusto at once slow.
+const PAGE_SIZE = 50;
+
 interface ItemBrowserProps {
   items: ItemWithRelations[];
   categories: Category[];
@@ -138,6 +142,29 @@ export default function ItemBrowser({
       // Alphabetical for the "name" mode and as the tiebreaker for "popular".
       return fiCollator.compare(a.name, b.name);
     });
+
+  // The whole catalogue is still in memory for search/sort; only the cards are
+  // paged. A new filter starts again from the first page.
+  const filterKey = `${search}|${selectedCategories.join(',')}|${sortBy}`;
+  const [page, setPage] = useState({ key: filterKey, limit: PAGE_SIZE });
+  const limit = page.key === filterKey ? page.limit : PAGE_SIZE;
+  const shownItems = filteredItems.slice(0, limit);
+  const hasMore = filteredItems.length > limit;
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!hasMore || !el) return;
+    // Re-created after every step, so a sentinel still in view (tall screen)
+    // fires again on observe and keeps filling until it's pushed below.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setPage({ key: filterKey, limit: limit + PAGE_SIZE });
+      },
+      { rootMargin: '800px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [filterKey, limit, hasMore]);
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== 'Enter') return;
@@ -273,9 +300,9 @@ export default function ItemBrowser({
         {showSets && <h2 className="mb-3 text-lg font-semibold">Kaikki kamat</h2>}
         {filteredItems.length > 0 ? (
           renderItems ? (
-            renderItems(filteredItems)
+            renderItems(shownItems)
           ) : (
-            <AllItems items={filteredItems} categories={categories} />
+            <AllItems items={shownItems} categories={categories} />
           )
         ) : (
           <EmptyState
@@ -293,6 +320,7 @@ export default function ItemBrowser({
             }
           />
         )}
+        {hasMore && <div ref={sentinelRef} aria-hidden className="h-px" />}
       </div>
     </>
   );
