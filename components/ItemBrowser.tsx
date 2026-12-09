@@ -126,8 +126,13 @@ export default function ItemBrowser({
     [categories],
   );
 
+  const needle = search.toLowerCase();
   const filteredItems = items
-    .filter((item) => item.name.toLowerCase().includes(search.toLowerCase()))
+    .filter(
+      (item) =>
+        item.name.toLowerCase().includes(needle) ||
+        (item.description?.toLowerCase().includes(needle) ?? false),
+    )
     // No category picked means everything; several mean the union of them.
     .filter(
       (item) =>
@@ -308,7 +313,7 @@ export default function ItemBrowser({
           <EmptyState
             className="mt-4"
             title="Ei hakutuloksia :("
-            description={query ? `Kalustosta ei löydy kamaa nimellä "${shownQuery}".` : undefined}
+            description={query ? `Kalustosta ei löydy kamaa haulla "${shownQuery}".` : undefined}
             action={
               showCustomItemLink &&
               query && (
