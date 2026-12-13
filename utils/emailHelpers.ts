@@ -172,15 +172,24 @@ function getEmailStyles(): string {
 
 // Cards carry inline styles (not just the class) so they still read as cards in
 // clients that drop the <style> block, e.g. Gmail on some accounts.
-export function renderItemCard(item: { id: string; name: string; amount: number }): string {
-  const imageUrl = getCompressedImageUrl(item.id);
+/** `hasImage` is `Item.hasImage`: `false` means the bucket has no photo, so the
+ * card shows the app's "Ei kuvaa" box instead of a broken-image icon. */
+export interface EmailItem {
+  id: string;
+  name: string;
+  amount: number;
+  hasImage?: boolean | null;
+}
+
+export function renderItemCard(item: EmailItem): string {
+  const imageUrl = item.hasImage === false ? null : getCompressedImageUrl(item.id);
   const cardStyle =
     'display: inline-block; width: 150px; vertical-align: top; margin: 6px; border: 1px solid #DDD9D7; border-radius: 6px; padding: 10px; text-align: center; background-color: #ffffff; font-size: 14px;';
   const imageStyle =
     'width: 100%; height: 90px; object-fit: cover; border-radius: 4px; margin-bottom: 8px; background-color: #EAE7E6;';
   return `
     <div class="item-card" style="${cardStyle}">
-      ${imageUrl ? `<img src="${imageUrl}" alt="${item.name}" class="item-image" style="${imageStyle}" width="130" height="90" />` : `<div class="item-image" style="display: flex; align-items: center; justify-content: center; color: #8F8DA3; ${imageStyle}">Ei kuvaa</div>`}
+      ${imageUrl ? `<img src="${imageUrl}" alt="${item.name}" class="item-image" style="${imageStyle}" width="130" height="90" />` : `<div class="item-image" style="${imageStyle} line-height: 90px; text-align: center; font-size: 22px; font-weight: 700; color: #5A5874;">Ei kuvaa</div>`}
       <div class="item-name" style="font-weight: 600; font-size: 14px; margin-bottom: 2px; color: #221E5D;">${item.name}</div>
       <div class="item-amount" style="font-size: 12px; color: #5A5874;">${item.amount} kpl</div>
     </div>
@@ -188,7 +197,7 @@ export function renderItemCard(item: { id: string; name: string; amount: number 
 }
 
 /** The full block of item cards, wrapped in an inline-styled centred grid. */
-export function renderItemGrid(items: { id: string; name: string; amount: number }[]): string {
+export function renderItemGrid(items: EmailItem[]): string {
   const cards = items.map(renderItemCard).join('');
   return `<div class="item-grid" style="text-align: left; font-size: 0; margin: 16px 0;">${cards}</div>`;
 }

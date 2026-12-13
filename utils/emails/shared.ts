@@ -1,5 +1,6 @@
 import { ReservationStatus } from '@prisma/client';
 import prisma from '@/utils/prisma';
+import type { EmailItem } from '@/utils/emailHelpers';
 
 /**
  * Reservation statuses that no longer owe the troop anything: back in the box,
@@ -69,7 +70,7 @@ export interface LoanEmailData {
   description: string | null;
   startTime: Date | string;
   endTime: Date | string;
-  items: { id: string; name: string; amount: number }[];
+  items: EmailItem[];
 }
 
 /**
@@ -99,6 +100,7 @@ export async function getLoanEmailData(
             select: {
               id: true,
               name: true,
+              hasImage: true,
             },
           },
         },
@@ -115,6 +117,6 @@ export async function getLoanEmailData(
     startTime: loan.startTime,
     endTime: loan.endTime,
     // The card shows the reserved amount, not the item's total stock.
-    items: loan.reservations.map((r) => ({ id: r.item.id, name: r.item.name, amount: r.amount })),
+    items: loan.reservations.map((r) => ({ id: r.item.id, name: r.item.name, hasImage: r.item.hasImage, amount: r.amount })),
   };
 }

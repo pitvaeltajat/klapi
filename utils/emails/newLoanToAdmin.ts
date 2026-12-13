@@ -89,6 +89,7 @@ export async function sendNewLoanEmail(loanCreator: string, loanId: string) {
             select: {
               id: true,
               name: true,
+              hasImage: true,
             },
           },
         },
@@ -108,7 +109,7 @@ export async function sendNewLoanEmail(loanCreator: string, loanId: string) {
       description: loan.description,
       startTime: loan.startTime,
       endTime: loan.endTime,
-      items: loan.reservations.map((r) => ({ id: r.item.id, name: r.item.name, amount: r.amount })),
+      items: loan.reservations.map((r) => ({ id: r.item.id, name: r.item.name, hasImage: r.item.hasImage, amount: r.amount })),
     },
     `${getPublicUrl()}/loan/${loanId}`,
   );

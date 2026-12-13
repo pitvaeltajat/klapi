@@ -84,6 +84,13 @@ describe('renderItemCard', () => {
     expect(html).toContain('https://bucket.s3.amazonaws.com/compressed/item-1');
   });
 
+  it('should show "Ei kuvaa" instead of an <img> when the kama has no photo', () => {
+    vi.stubEnv('NEXT_PUBLIC_AWS_ITEM_PHOTOS_URL', 'https://bucket.s3.amazonaws.com');
+    const html = renderItemCard({ id: 'item-1', name: 'Test', amount: 1, hasImage: false });
+    expect(html).not.toContain('<img');
+    expect(html).toContain('Ei kuvaa');
+  });
+
   it('should contain item-card CSS class', () => {
     const html = renderItemCard({ id: 'item-1', name: 'Test', amount: 1 });
     expect(html).toContain('class="item-card"');
