@@ -72,6 +72,9 @@ a Finnish scout troop. It has been in daily use since 2022 and handles around
 
 ## Development
 
+Needs Node.js 26, Docker and pnpm (`npm install -g pnpm`; it switches to the
+version pinned in `package.json` by itself).
+
 1. Install dependencies:
 
 ```bash
@@ -84,14 +87,14 @@ pnpm install
 cp .env.example .env
 ```
 
-The defaults in `.env.example` match `docker-compose.yml`, so the database
-works out of the box; the AWS and Google values are only needed for real email,
+The defaults in `.env.example` work as they are: the database URL matches
+`docker-compose.yml` and the password-free dev login is on. The AWS and Google values are only needed for real email,
 photo uploads, and Google sign-in.
 
 3. Start local database:
 
 ```bash
-docker-compose up -d
+docker compose up -d --wait
 ```
 
 4. Run migrations and seed data:
@@ -107,7 +110,9 @@ pnpm prisma db seed
 pnpm dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000).
+Visit [http://localhost:3000](http://localhost:3000) and sign in with one of the
+seeded accounts (admin, kiosk or member) under "Kehityskirjautuminen" on
+`/login`.
 
 ### Useful scripts
 

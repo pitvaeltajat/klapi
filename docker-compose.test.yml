@@ -2,7 +2,7 @@
 # container is disposable, and a restarting one would hold port 5433 forever.
 services:
   postgres:
-    image: postgres
+    image: postgres:17-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
